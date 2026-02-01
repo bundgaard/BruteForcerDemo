@@ -6,7 +6,7 @@ public class NativeBruteforcer {
     }
 
     public interface BruteforceCallback {
-        void onProgress(long current);
+        void onProgress(long current, long total, long rate);
 
         void onFound(String result);
     }

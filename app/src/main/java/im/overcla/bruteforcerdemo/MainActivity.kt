@@ -68,11 +68,13 @@ fun Screen(
     modifier: Modifier = Modifier,
     activity: ComponentActivity? = null,
 
-) {
+    ) {
     var isRunning by remember { mutableStateOf(false) }
     var targetPin by remember { mutableStateOf("9999") }
     var progressText by remember { mutableStateOf("Ready") }
     var statusText by remember { mutableStateOf("Status: Idle") }
+    var rateText by remember { mutableStateOf("") }
+    var etaText by remember { mutableStateOf("ETA") }
 
     Column(
         modifier = modifier
@@ -115,9 +117,13 @@ fun Screen(
                         9999L,   // endRange
                         targetPin,
                         object : NativeBruteforcer.BruteforceCallback {
-                            override fun onProgress(current: Long) {
+                            override fun onProgress(current: Long, total: Long, rate: Long) {
                                 // Update progress - Compose will auto-update UI
-                                activity?.runOnUiThread { progressText = "Trying: $current" }
+                                activity?.runOnUiThread {
+                                    progressText = "Trying: $current"
+                                    rateText = "$rate/sec"
+                                    etaText = ""
+                                }
 
                             }
 
@@ -170,6 +176,16 @@ fun Screen(
             text = progressText,
             fontSize = 16.sp,
             style = MaterialTheme.typography.bodyLarge
+        )
+        Text(
+            text = rateText,
+            fontSize = 16.sp,
+            style = MaterialTheme.typography.titleMedium
+        )
+        Text(
+            text = etaText,
+            fontSize = 16.sp,
+            style = MaterialTheme.typography.titleMedium
         )
 
     }
